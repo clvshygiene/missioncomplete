@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大掃除驗收系統 v2.0</title>
+    <style>
+        body { 
+            text-align: center; 
+            font-family: 'Microsoft JhengHei', Arial, sans-serif; 
+            background-color: #f0f4f8; 
+            padding: 40px 20px; 
+            margin: 0;
+        }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #control-panel { display: none; } 
+        
+        .btn { 
+            display: inline-block;
+            width: 80%;
+            padding: 20px; 
+            font-size: 22px; 
+            font-weight: bold;
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            margin: 15px 0;
+        }
+        .btn-pass { background-color: #2ecc71; box-shadow: 0 5px 0 #27ae60; }
+        .btn-fail { background-color: #e74c3c; box-shadow: 0 5px 0 #c0392b; }
+        
+        /* 影像顯示區域樣式 */
+        .result-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: none; /* 預設隱藏 */
+        }
+        #result-text { font-size: 28px; font-weight: bold; margin-top: 20px; }
+        .pass-text { color: #2ecc71; }
+        .fail-text { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🧹 大掃除驗收關卡 </h1>
+        
+        <div id="control-panel">
+            <p style="font-size: 18px; color: #7f8c8d;">請老師選擇驗收結果：</p>
+            <button class="btn btn-pass" onclick="verifyResult(true)">🎉 驗收通過 🎉</button>
+            <button class="btn btn-fail" onclick="verifyResult(false)">💪 再接再厲 💪</button>
+        </div>
+
+        <div id="result-display">
+            <div id="result-text"></div>
+            
+            <img id="img-success" class="result-image" src="success.gif" alt="恭喜通過">
+            
+            <img id="img-fail" class="result-image" src="tryagain.gif" alt="再接再厲">
+            
+            <br>
+            <button id="retry-btn" class="btn" style="background-color: #34495e; display: none;" onclick="location.reload()">重新驗收</button>
+        </div>
+    </div>
+    
+    <audio id="cong-audio" src="congrats.mp3"></audio>
+    <audio id="fail-audio" src="tryagain.mp3"></audio>
+
+    <script>
+        const TEACHER_PASSWORD = "8888"; 
+
+        window.onload = function() {
+            var password = prompt("請輸入老師的認證密碼以解鎖面板：");
+            if (password === TEACHER_PASSWORD) {
+                document.getElementById("control-panel").style.display = "block";
+            } else {
+                alert("密碼錯誤！請讓老師親自操作。");
+                window.location.reload();
+            }
+        }
+
+        function verifyResult(isPassed) {
+            var controlPanel = document.getElementById("control-panel");
+            var resultText = document.getElementById("result-text");
+            var retryBtn = document.getElementById("retry-btn");
+            var imgSuccess = document.getElementById("img-success");
+            var imgFail = document.getElementById("img-fail");
+            
+            controlPanel.style.display = "none"; 
+
+            if (isPassed) {
+                // 狀況 A：驗收通過
+                resultText.innerHTML = "👑 <span class='pass-text'>恭喜通過！大功告成！</span> 👑";
+                imgSuccess.style.display = "inline-block"; // 顯示成功的動態影像
+                
+                var audio = document.getElementById("cong-audio");
+                audio.play(); 
+            } else {
+                // 狀況 B：再接再厲
+                resultText.innerHTML = "❌ <span class='fail-text'>檢查還有死角，再接再厲！</span> ❌";
+                imgFail.style.display = "inline-block"; // 顯示失敗或加油的影像
+                
+                var failAudio = document.getElementById("fail-audio");
+                if(failAudio.src && !failAudio.src.endsWith('#')) {
+                    failAudio.play(); 
+                }
+                retryBtn.style.display = "inline-block"; 
+            }
+        }
+    </script>
+</body>
+</html>
