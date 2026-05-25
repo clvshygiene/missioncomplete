@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FFF8E7">
+  <title>衛生檢查 · 中壢家商</title>
+
+  <!-- ===== 字型 ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FFF8E7;
+      --ink: #1A2E1F;
+      --primary: #FF6B35;
+      --mint: #06D6A0;
+      --gold: #FFD23F;
+      --pink: #EF476F;
+      --blue: #118AB2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(255, 210, 63, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(255, 107, 53, 0.18) 0%, transparent 45%);
+    }
+
+    .screen {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 24px;
+      transition: opacity 0.4s ease;
+    }
+    .screen.hidden { opacity: 0; pointer-events: none; }
+
+    /* ===== LOGIN ===== */
+    .card { width: 100%; max-width: 360px; text-align: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px;
+      background: var(--ink); color: var(--bg);
+      border-radius: 100px;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 36px;
+    }
+    .badge::before {
+      content: ''; width: 8px; height: 8px;
+      background: var(--mint); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    h1.title {
+      font-size: clamp(56px, 14vw, 72px);
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 16px; font-weight: 500;
+      opacity: 0.55;
+      margin-bottom: 36px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 22px 24px;
+      font-size: 26px;
+      font-family: 'Bricolage Grotesque', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-align: center;
+      background: white;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: all 0.15s;
+    }
+    input[type="password"]:focus {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    input[type="password"].shake {
+      animation: shake 0.4s;
+      border-color: var(--pink);
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    button.primary {
+      width: 100%;
+      padding: 20px;
+      font-size: 18px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      background: var(--primary);
+      color: white;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: all 0.12s;
+      margin-top: 16px;
+    }
+    button.primary:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .hint {
+      margin-top: 22px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.45;
+      letter-spacing: 0.05em;
+    }
+    .hint.error { color: var(--pink); opacity: 1; }
+
+    /* ===== SUCCESS ===== */
+    #success-screen {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .celebration { text-align: center; z-index: 2; max-width: 500px; width: 100%; }
+
+    .celebration h1 {
+      font-size: clamp(96px, 24vw, 160px);
+      font-weight: 900; line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--gold);
+      animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-shadow: 6px 6px 0 var(--primary);
+    }
+
+    .celebration .sub {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 20px;
+      opacity: 0.95;
+      animation: slideUp 0.6s 0.2s both;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(2deg); }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #congrats-video {
+      width: 100%; max-width: 460px;
+      margin-top: 28px;
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      animation: slideUp 0.6s 0.5s both;
+      background: #000;
+    }
+
+    button.next {
+      margin-top: 24px;
+      padding: 16px 40px;
+      font-size: 15px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--bg);
+      border-radius: 100px;
+      cursor: pointer;
+      animation: slideUp 0.6s 0.7s both;
+    }
+    button.next:active { transform: scale(0.95); }
+
+    /* ===== CONFETTI ===== */
+    .confetti-container {
+      position: absolute; inset: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      width: 12px; height: 12px;
+      top: -30px;
+      animation: fall linear forwards;
+    }
+    .confetti.square { border-radius: 2px; }
+    .confetti.circle { border-radius: 50%; }
+    .confetti.rect { width: 6px; height: 18px; border-radius: 2px; }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(900deg); opacity: 0.7; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ====== 登入畫面 ====== -->
+  <div id="login-screen" class="screen">
+    <div class="card">
+      <div class="badge">中壢家商 · 衛生股</div>
+      <h1 class="title">衛生檢查</h1>
+      <p class="subtitle">請輸入驗證密碼</p>
+      <input type="password" id="pwd" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="••••">
+      <button class="primary" id="submit-btn">確 認</button>
+      <p class="hint" id="hint">— 檢查通過確認 —</p>
+    </div>
+  </div>
+
+  <!-- ====== 成功畫面 ====== -->
+  <div id="success-screen" class="screen hidden">
+    <div class="confetti-container" id="confetti"></div>
+    <div class="celebration">
+      <h1>通過！</h1>
+      <p class="sub">本週掃得超讚 ✦</p>
+      <video id="congrats-video" playsinline controls preload="metadata">
+        <source src="congrats.mp4" type="video/mp4">
+      </video>
+      <br>
+      <button class="next" id="restart-btn">下 一 位 →</button>
+    </div>
+  </div>
+
+  <!-- 額外音效(可選,若有 cheer.mp3 就會播) -->
+  <audio id="cheer-sfx" preload="auto">
+    <source src="cheer.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ╔═══════════════════════════════════════╗
+    // ║  ⚙️  設定區:修改下面這行為你的密碼   ║
+    // ╚═══════════════════════════════════════╝
+    const PASSWORD = "0525";
+    // ╔═══════════════════════════════════════╗
+
+    const $ = (id) => document.getElementById(id);
+    const pwd = $('pwd');
+    const hint = $('hint');
+    const loginScreen = $('login-screen');
+    const successScreen = $('success-screen');
+    const video = $('congrats-video');
+    const sfx = $('cheer-sfx');
+
+    function shakeError() {
+      pwd.classList.remove('shake');
+      void pwd.offsetWidth;
+      pwd.classList.add('shake');
+      hint.textContent = '密碼不正確,請再試一次';
+      hint.classList.add('error');
+    }
+
+    function spawnConfetti() {
+      const container = $('confetti');
+      container.innerHTML = '';
+      const colors = ['#FF6B35', '#FFD23F', '#06D6A0', '#118AB2', '#EF476F', '#FFF8E7'];
+      const shapes = ['square', 'circle', 'rect'];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti ' + shapes[Math.floor(Math.random() * shapes.length)];
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.4) + 's';
+        piece.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+        container.appendChild(piece);
+      }
+    }
+
+    function showSuccess() {
+      // 必須在同一個 user gesture 內呼叫 play() 才能在 iOS 自動播放
+      sfx.play().catch(() => {});
+      video.play().catch(() => {});
+
+      loginScreen.classList.add('hidden');
+      successScreen.classList.remove('hidden');
+      spawnConfetti();
+    }
+
+    function check() {
+      if (pwd.value === PASSWORD) {
+        showSuccess();
+      } else {
+        shakeError();
+        pwd.value = '';
+      }
+    }
+
+    function reset() {
+      video.pause(); video.currentTime = 0;
+      sfx.pause(); sfx.currentTime = 0;
+      pwd.value = '';
+      hint.textContent = '— 檢查通過確認 —';
+      hint.classList.remove('error');
+      successScreen.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+    }
+
+    $('submit-btn').addEventListener('click', check);
+    $('restart-btn').addEventListener('click', reset);
+    pwd.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    pwd.addEventListener('input', () => {
+      if (hint.classList.contains('error')) {
+        hint.textContent = '— 檢查通過確認 —';
+        hint.classList.remove('error');
+      }
+    });
+  </script>
+</body>
+</html>
