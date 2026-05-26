@@ -229,7 +229,7 @@
     <div class="card">
       <div class="badge">中壢家商·衛生股長</div>
       <h1 class="title">衛生檢查</h1>
-      <p class="subtitle">請輸入驗證密碼</p>
+      <p class="subtitle">請輸入通關密碼</p>
       <input type="password" id="pwd" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="••••">
       <button class="primary" id="submit-btn">確 認</button>
       <p class="hint" id="hint">— 檢查通過確認 —</p>
@@ -246,7 +246,7 @@
         <source src="congrats.mp4" type="video/mp4">
       </video>
       <br>
-      <button class="next" id="restart-btn">下 一 位 →</button>
+      <button class="next" id="restart-btn">明 天 見 →</button>
     </div>
   </div>
 
@@ -259,7 +259,7 @@
     // ╔═══════════════════════════════════════╗
     // ║  ⚙️  設定區:修改下面這行為你的密碼   ║
     // ╚═══════════════════════════════════════╝
-    const PASSWORD = "0525";
+    const PASSWORD = "0602";
     // ╔═══════════════════════════════════════╗
 
     const $ = (id) => document.getElementById(id);
@@ -274,7 +274,7 @@
       pwd.classList.remove('shake');
       void pwd.offsetWidth;
       pwd.classList.add('shake');
-      hint.textContent = '密碼不正確,請再試一次';
+      hint.textContent = '趕快去打掃ㄅ 別發呆了';
       hint.classList.add('error');
     }
 
